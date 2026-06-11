@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZETA RETICULI — The Abduction Chronicles</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Share+Tech+Mono&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ── ROOT ──────────────────────────────────────────────── */
+:root {
+  --bg:       #04040d;
+  --bg2:      #080818;
+  --bg3:      #0c0c22;
+  --text:     #c8d8b0;
+  --dim:      #5a6e4a;
+  --bright:   #e8f4d0;
+  --gold:     #b89a3c;
+  --amber:    #d4821a;
+  --cyan:     #3ab8a0;
+  --crimson:  #8b2020;
+  --nordic:   #7ab8d4;
+  --insect:   #5ad45a;
+  --grey-c:   #8ab8d8;
+  --repti:    #c85020;
+  --zeta:     #60d0c0;
+  --fib:      #a090c0;
+  --warn:     #c8a020;
+  --border:   rgba(58,184,160,0.18);
+  --scanline: rgba(0,0,0,0.35);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 15px;
+  line-height: 1.75;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* CRT scanlines overlay */
+body::after {
+  content: '';
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--scanline) 0px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.25;
+}
+
+/* ── LAYOUT ────────────────────────────────────────────── */
+#app {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 6rem;
+}
+
+/* ── HEADER ────────────────────────────────────────────── */
+#header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.game-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  letter-spacing: 0.3em;
+  color: var(--zeta);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.game-sub {
+  font-size: 0.7rem;
+  letter-spacing: 0.45em;
+  color: var(--dim);
+  margin-top: 0.4rem;
+  text-transform: uppercase;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1rem;
+  font-size: 0.72rem;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+  flex-wrap: wrap;
+}
+
+.status-bar span { color: var(--gold); }
+
+/* ── STORY OUTPUT ───────────────────────────────────────── */
+#output {
+  margin-bottom: 2rem;
+  min-height: 320px;
+}
+
+.para {
+  margin-bottom: 1.4rem;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: fadeUp 0.5s forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.para-system {
+  color: var(--dim);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  border-left: 2px solid var(--bg3);
+  padding-left: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.para-narrative {
+  color: var(--text);
+  line-height: 1.95;
+  font-family: 'Special Elite', cursive;
+  font-size: 0.95rem;
+}
+
+.para-dialog {
+  border-left: 3px solid var(--zeta);
+  padding: 0.8rem 1.2rem;
+  background: rgba(60,184,160,0.04);
+  margin: 1rem 0;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.para-dialog.alien {
+  border-left-color: var(--grey-c);
+  background: rgba(138,184,216,0.05);
+  color: var(--grey-c);
+}
+
+.para-dialog.nordic {
+  border-left-color: var(--nordic);
+  background: rgba(122,184,212,0.05);
+  color: var(--nordic);
+}
+
+.para-dialog.reptilian {
+  border-left-color: var(--repti);
+  background: rgba(200,80,32,0.05);
+  color: var(--repti);
+}
+
+.para-dialog.insectoid {
+  border-left-color: var(--insect);
+  background: rgba(90,212,90,0.04);
+  color: var(--insect);
+}
+
+.para-dialog .speaker {
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  opacity: 0.7;
+  margin-bottom: 0.3rem;
+  display: block;
+  text-transform: uppercase;
+}
+
+.para-cryptic {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  color: var(--fib);
+  text-align: center;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(160,144,192,0.15);
+  border-bottom: 1px solid rgba(160,144,192,0.15);
+  margin: 1.5rem 0;
+  line-height: 2;
+}
+
+.para-alert {
+  color: var(--warn);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  background: rgba(200,160,32,0.06);
+  border: 1px solid rgba(200,160,32,0.2);
+  padding: 0.7rem 1rem;
+  margin: 1rem 0;
+}
+
+.para-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(184,154,60,0.2);
+  text-transform: uppercase;
+}
+
+/* glitch effect on cryptic texts */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before {
+  content: attr(data-text);
+  position: absolute; top: 0; left: 0;
+  color: var(--cyan);
+  clip-path: inset(20% 0 60% 0);
+  transform: translateX(-2px);
+  opacity: 0;
+  animation: glitchA 4s infinite;
+}
+@keyframes glitchA {
+  0%,90%,100%  { opacity: 0; transform: translateX(0); }
+  92%          { opacity: 0.7; transform: translateX(-3px); }
+  94%          { opacity: 0; }
+  96%          { opacity: 0.5; transform: translateX(3px); }
+}
+
+/* fibonacci sequence display */
+.fib-sequence {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+.fib-n {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(160,144,192,0.3);
+  font-size: 0.72rem;
+  color: var(--fib);
+  transition: all 0.3s;
+}
+.fib-n.active {
+  background: rgba(160,144,192,0.15);
+  border-color: var(--fib);
+  color: #d4c8f0;
+}
+
+/* ── CHOICES ────────────────────────────────────────────── */
+#choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 2rem;
+}
+
+.choice-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85rem;
+  padding: 0.85rem 1.2rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  position: relative;
+  overflow: hidden;
+}
+
+.choice-btn::before {
+  content: '▸ ';
+  color: var(--cyan);
+  font-size: 0.7rem;
+}
+
+.choice-btn:hover {
+  background: rgba(58,184,160,0.06);
+  border-color: var(--cyan);
+  color: var(--bright);
+  transform: translateX(4px);
+}
+
+.choice-btn:active { transform: translateX(2px) scale(0.99); }
+
+.choice-btn.danger {
+  border-color: rgba(139,32,32,0.4);
+  color: rgba(200,160,140,0.9);
+}
+.choice-btn.danger::before { color: var(--crimson); }
+.choice-btn.danger:hover { background: rgba(139,32,32,0.06); border-color: var(--crimson); color: #f0c0b0; }
+
+.choice-btn.wisdom {
+  border-color: rgba(160,144,192,0.35);
+  color: rgba(200,190,220,0.9);
+}
+.choice-btn.wisdom::before { color: var(--fib); }
+.choice-btn.wisdom:hover { background: rgba(160,144,192,0.06); border-color: var(--fib); }
+
+/* ── STATS PANEL ─────────────────────────────────────────── */
+#stats-panel {
+  border: 1px solid var(--border);
+  background: rgba(8,8,24,0.6);
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 2rem;
+  font-size: 0.75rem;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  padding-bottom: 0.3rem;
+}
+.stat-label { color: var(--dim); letter-spacing: 0.12em; text-transform: uppercase; }
+.stat-val { color: var(--gold); font-weight: bold; }
+.stat-val.high { color: var(--insect); }
+.stat-val.mid  { color: var(--warn); }
+.stat-val.low  { color: var(--crimson); }
+
+/* ── INVENTORY / GLYPHS ─────────────────────────────────── */
+#glyph-panel {
+  border: 1px solid rgba(160,144,192,0.2);
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 0.72rem;
+}
+
+.glyph-title {
+  color: var(--fib);
+  letter-spacing: 0.3em;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.glyphs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.glyph-item {
+  border: 1px solid rgba(160,144,192,0.25);
+  padding: 0.3rem 0.6rem;
+  color: var(--fib);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  background: rgba(160,144,192,0.04);
+}
+
+/* ── DIVIDERS ────────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+/* ── COORDINATE HEADER ───────────────────────────────────── */
+.coord-display {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--dim);
+  text-align: right;
+  margin-bottom: 1.5rem;
+  animation: blink 2s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0.3; } }
+
+/* ── SCROLLBAR ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); }
+
+/* ── TYPING ANIMATION ────────────────────────────────────── */
+.typing::after {
+  content: '█';
+  color: var(--cyan);
+  animation: blink 0.7s step-end infinite;
+}
+
+/* ── MOBILE ───────────────────────────────────────────────── */
+@media (max-width: 520px) {
+  #stats-panel { grid-template-columns: 1fr; }
+  .fib-n { width: 26px; height: 26px; font-size: 0.65rem; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="coord-display" id="coord">ζ RET  · 39.17 LY · SIGNAL ACTIVE █</div>
+
+  <header id="header">
+    <div class="game-title"><span class="glitch" data-text="ZETA RETICULI">ZETA RETICULI</span></div>
+    <div class="game-sub">The Abduction Chronicles — From the First Star to the Last Signal</div>
+    <div class="status-bar">
+      CHAPTER <span id="hdr-chapter">—</span> &nbsp;|&nbsp;
+      TURN <span id="hdr-turn">0</span> &nbsp;|&nbsp;
+      RACE <span id="hdr-race">—</span> &nbsp;|&nbsp;
+      TRUST <span id="hdr-trust">—</span>
+    </div>
+  </header>
+
+  <div id="stats-panel" style="display:none">
+    <div class="stat-row"><span class="stat-label">Name</span><span class="stat-val" id="s-name">—</span></div>
+    <div class="stat-row"><span class="stat-label">Race</span><span class="stat-val" id="s-race">—</span></div>
+    <div class="stat-row"><span class="stat-label">Sanity</span><span class="stat-val" id="s-sanity">—</span></div>
+    <div class="stat-row"><span class="stat-label">Trust</span><span class="stat-val" id="s-trust">—</span></div>
+    <div class="stat-row"><span class="stat-label">Courage</span><span class="stat-val" id="s-courage">—</span></div>
+    <div class="stat-row"><span class="stat-label">Knowledge</span><span class="stat-val" id="s-know">—</span></div>
+    <div class="stat-row"><span class="stat-label">Resonance</span><span class="stat-val" id="s-reson">—</span></div>
+    <div class="stat-row"><span class="stat-label">Fibonacci Step</span><span class="stat-val" id="s-fib">—</span></div>
+  </div>
+
+  <div id="glyph-panel" style="display:none">
+    <div class="glyph-title">
+      <span>ζ RETICULI GLYPHS COLLECTED</span>
+      <span id="glyph-count">0 / 8</span>
+    </div>
+    <div class="glyphs" id="glyph-list"></div>
+    <div class="fib-sequence" id="fib-sequence" style="margin-top:0.8rem"></div>
+  </div>
+
+  <div id="output"></div>
+  <div id="choices"></div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  FIBONACCI ENGINE
+// ═══════════════════════════════════════════════════════
+const FIB = [1,1,2,3,5,8,13,21,34,55,89,144];
+
+function fibDelay(step) {
+  return Math.min(FIB[step % FIB.length] * 38, 600);
+}
+
+function fibDramaScore(step) {
+  return FIB[Math.min(step, FIB.length-1)];
+}
+
+// ═══════════════════════════════════════════════════════
+//  GAME STATE
+// ═══════════════════════════════════════════════════════
+const G = {
+  name: '',
+  race: '',
+  chapter: 0,
+  turn: 0,
+  fibStep: 0,
+  sanity: 100,
+  trust: 50,
+  courage: 50,
+  knowledge: 0,
+  resonance: 0,
+  glyphs: [],
+  flags: {},
+};
+
+const ALL_GLYPHS = [
+  { id:'g1', label:'ζ-ORIGIN',   desc:'The double-star glyph. First contact marker.' },
+  { id:'g2', label:'HELIX-DNA',  desc:'The seeding code. Life itself encoded in spiral.' },
+  { id:'g3', label:'EYE-DEEP',   desc:'The Watcher sigil. To be seen is to be known.' },
+  { id:'g4', label:'SERPENT-Ω',  desc:'The old conquest mark. Empire without end.' },
+  { id:'g5', label:'NORDIC-★',   desc:'The shepherd star. They wept when they left.' },
+  { id:'g6', label:'RESONANCE',  desc:'The Fibonacci spiral itself. All things return.' },
+  { id:'g7', label:'SIGNAL-WOW', desc:'1977. The message they sent. We never answered.' },
+  { id:'g8', label:'CONVERGENCE',desc:'All four bloodlines as one. The final glyph.' },
+];
+
+// ═══════════════════════════════════════════════════════
+//  RENDER HELPERS
+// ═══════════════════════════════════════════════════════
+const output = document.getElementById('output');
+const choices = document.getElementById('choices');
+
+function clearOutput() { output.innerHTML = ''; }
+function clearChoices() { choices.innerHTML = ''; }
+
+let printQueue = [];
+let printing = false;
+
+function print(type, content, delay = 0) {
+  printQueue.push({ type, content, delay });
+  if (!printing) processQueue();
+}
+
+function processQueue() {
+  if (!printQueue.length) { printing = false; return; }
+  printing = true;
+  const item = printQueue.shift();
+  setTimeout(() => {
+    renderBlock(item.type, item.content);
+    output.scrollTop = output.scrollHeight;
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    processQueue();
+  }, item.delay);
+}
+
+function renderBlock(type, content) {
+  const div = document.createElement('div');
+  div.className = 'para';
+  div.style.animationDelay = '0s';
+
+  switch (type) {
+    case 'title':
+      div.innerHTML = `<div class="para-title">${content}</div>`;
+      break;
+    case 'narrative':
+      div.innerHTML = `<div class="para-narrative">${content}</div>`;
+      break;
+    case 'system':
+      div.innerHTML = `<div class="para-system">${content}</div>`;
+      break;
+    case 'alert':
+      div.innerHTML = `<div class="para-alert">⚠ ${content}</div>`;
+      break;
+    case 'cryptic':
+      div.innerHTML = `<div class="para-cryptic">${content}</div>`;
+      break;
+    case 'dialog':
+      div.innerHTML = content;
+      break;
+    case 'blank':
+      div.innerHTML = `<div style="height:0.8rem"></div>`;
+      break;
+  }
+
+  output.appendChild(div);
+}
+
+function dialog(speaker, text, cssClass = 'alien') {
+  return `<div class="para-dialog ${cssClass}"><span class="speaker">${speaker}</span>${text}</div>`;
+}
+
+function showChoices(list, afterDelay = 200) {
+  setTimeout(() => {
+    clearChoices();
+    list.forEach(({ label, action, style }) => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn' + (style ? ' ' + style : '');
+      btn.innerHTML = label;
+      btn.onclick = () => {
+        clearChoices();
+        action();
+      };
+      choices.appendChild(btn);
+    });
+    choices.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, afterDelay);
+}
+
+function updateHUD() {
+  document.getElementById('hdr-chapter').textContent = G.chapter;
+  document.getElementById('hdr-turn').textContent = G.turn;
+  document.getElementById('hdr-race').textContent = G.race || '—';
+  const trustLabel = G.trust >= 70 ? 'HIGH' : G.trust >= 40 ? 'GUARDED' : 'HOSTILE';
+  document.getElementById('hdr-trust').textContent = trustLabel;
+
+  if (G.race) {
+    document.getElementById('stats-panel').style.display = 'grid';
+    document.getElementById('glyph-panel').style.display = 'block';
+    document.getElementById('s-name').textContent = G.name || 'UNNAMED';
+    document.getElementById('s-race').textContent = G.race;
+    document.getElementById('s-sanity').textContent = G.sanity + '%';
+    document.getElementById('s-sanity').className = 'stat-val ' + (G.sanity>=70?'high':G.sanity>=40?'mid':'low');
+    document.getElementById('s-trust').textContent = G.trust + '%';
+    document.getElementById('s-trust').className = 'stat-val ' + (G.trust>=70?'high':G.trust>=40?'mid':'low');
+    document.getElementById('s-courage').textContent = G.courage + '%';
+    document.getElementById('s-courage').className = 'stat-val ' + (G.courage>=70?'high':G.courage>=40?'mid':'low');
+    document.getElementById('s-know').textContent = G.knowledge;
+    document.getElementById('s-know').className = 'stat-val ' + (G.knowledge>=6?'high':G.knowledge>=3?'mid':'low');
+    document.getElementById('s-reson').textContent = G.resonance + ' Hz';
+    document.getElementById('s-reson').className = 'stat-val ' + (G.resonance>=70?'high':G.resonance>=30?'mid':'low');
+    document.getElementById('s-fib').textContent = FIB[Math.min(G.fibStep, FIB.length-1)] + ' [step ' + G.fibStep + ']';
+
+    // update glyph list
+    const gl = document.getElementById('glyph-list');
+    gl.innerHTML = '';
+    G.glyphs.forEach(id => {
+      const g = ALL_GLYPHS.find(x => x.id === id);
+      if (g) {
+        const el = document.createElement('div');
+        el.className = 'glyph-item';
+        el.title = g.desc;
+        el.textContent = g.label;
+        gl.appendChild(el);
+      }
+    });
+    document.getElementById('glyph-count').textContent = G.glyphs.length + ' / 8';
+
+    // fib sequence visual
+    const fs = document.getElementById('fib-sequence');
+    fs.innerHTML = '';
+    FIB.slice(0,8).forEach((n, i) => {
+      const el = document.createElement('div');
+      el.className = 'fib-n' + (i === G.fibStep % 8 ? ' active' : '');
+      el.textContent = n;
+      fs.appendChild(el);
+    });
+  }
+}
+
+function advanceTurn(sanityDelta=0, trustDelta=0, courageDelta=0) {
+  G.turn++;
+  G.fibStep++;
+  G.sanity = Math.max(0, Math.min(100, G.sanity + sanityDelta));
+  G.trust  = Math.max(0, Math.min(100, G.trust  + trustDelta));
+  G.courage= Math.max(0, Math.min(100, G.courage+ courageDelta));
+  updateHUD();
+}
+
+function addGlyph(id) {
+  if (!G.glyphs.includes(id)) {
+    G.glyphs.push(id);
+    const g = ALL_GLYPHS.find(x => x.id === id);
+    if (g) {
+      print('alert', `GLYPH ACQUIRED: <span style="color:var(--fib)">${g.label}</span> — "${g.desc}"`, 200);
+    }
+    updateHUD();
+  }
+}
+
+function fibPause(extra=0) {
+  return fibDelay(G.fibStep) + extra;
+}
+
+// ═══════════════════════════════════════════════════════
+//  CHAPTER 0 — TITLE + RACE SELECT
+// ═══════════════════════════════════════════════════════
+function startGame() {
+  G.chapter = 0;
+  clearOutput();
+  clearChoices();
+
+  print('system', '// INITIATING CHRONICLE SEQUENCE ...', 0);
+  print('system', '// SOURCE STAR: ζ¹ RETICULI · ζ² RETICULI · BINARY SYSTEM · 39.17 LIGHT YEARS', 200);
+  print('system', '// SIGNAL CLASSIFICATION: OMEGA-NINE · COSMIC HERITAGE PROTOCOL', 400);
+  print('blank','',600);
+
+  print('cryptic',
+    '<span class="glitch" data-text="1·1·2·3·5·8·13·21·34·55·89·144">1·1·2·3·5·8·13·21·34·55·89·144</span><br>' +
+    '<span style="font-size:0.7rem;opacity:0.6;letter-spacing:0.4em">THE FIBONACCI SEQUENCE IS NOT MATHEMATICS. IT IS A MESSAGE.</span>',
+    800);
+
+  print('title', 'PROLOGUE — THE SIGNAL', 1200);
+
+  print('narrative',
+    'It began in 1961. Betty and Barney Hill drove through the White Mountains of New Hampshire under a sky thick with stars. The craft descended in silence. What followed became the most documented alien abduction in human history — and the most suppressed.',
+    1400);
+
+  print('narrative',
+    'Under hypnosis, Betty Hill drew a star map she had been shown aboard the vessel. For eleven years, no one could identify it. In 1969, schoolteacher Marjorie Fish cross-referenced Betty\'s drawing against every known stellar catalogue. The match was precise: <strong style="color:var(--zeta)">Zeta Reticuli</strong>. A binary star system. 39.17 light years from Earth. Two sun-like stars orbiting each other across a distance of 3,750 astronomical units.',
+    1400 + fibDelay(1));
+
+  print('narrative',
+    'The beings who took them were not random. They were methodical. Patient. They had been watching since before the first human city rose from Mesopotamian mud. The Fibonacci sequence that governs every nautilus shell, every galaxy arm, every branching tree — it is not coincidence. <em>It is their signature</em>. They left it in our DNA.',
+    1400 + fibDelay(2));
+
+  print('cryptic',
+    '"<em>You are not being studied. You are being remembered.</em>"<br><span style="font-size:0.68rem;opacity:0.5;letter-spacing:0.3em">— RECOVERED FROM HILL TRANSCRIPT, SESSION 12, 1964</span>',
+    1400 + fibDelay(3));
+
+  print('title', 'WHO ARE YOU?', 1400 + fibDelay(4));
+
+  print('narrative',
+    'Tonight is October 3rd, 2025. You have been experiencing the same dream for 144 nights — the Fibonacci number for convergence. In the dream you stand in a white room, cold, lit by a light with no source. Four shapes wait at the edges. You always wake before they speak.',
+    1400 + fibDelay(4));
+
+  print('narrative', 'But tonight you do not wake. Tonight they finish the sentence.', 1400 + fibDelay(5));
+
+  print('system', '// SELECT YOUR BLOODLINE. EACH CARRIES PARTIAL MEMORY OF THE ZETA COVENANT.', 1400 + fibDelay(5) + 400);
+
+  showChoices([
+    { label: '[ ZETA GREY ] — Emissary of ζ¹ Reticuli. Cold logic. Vast memory. You have been here before.', action: () => chooseRace('ZETA GREY'),    style: '' },
+    { label: '[ INSECTOID ] — Architect of the seed-code. Oldest intelligence. You wrote DNA itself.', action: () => chooseRace('INSECTOID'),    style: '' },
+    { label: '[ REPTILIAN ] — Survivor of the reset. You were on Earth before the mammals. You never left.', action: () => chooseRace('REPTILIAN'),   style: 'danger' },
+    { label: '[ NORDIC ] — Child of the Pleiades diaspora. You loved humanity. That was your mistake.', action: () => chooseRace('NORDIC'),      style: 'wisdom' },
+  ], 1400 + fibDelay(6));
+}
+
+// ═══════════════════════════════════════════════════════
+//  CHAPTER 0b — NAME + RACE CONFIRM
+// ═══════════════════════════════════════════════════════
+function chooseRace(race) {
+  G.race = race;
+  clearOutput();
+
+  const lore = {
+    'ZETA GREY': {
+      color: 'var(--grey-c)', icon: '◉',
+      desc: 'You perceive seventeen dimensions simultaneously. Emotion was metabolically excised from your lineage 800 million years ago. What replaced it is something humans have no word for — a total, annihilating <em>attention</em>. You have catalogued 4,400 species. Humanity is the 4,401st and the last. You already know how this ends. You came to make sure it ends correctly.',
+      cryptic: '"WE DO NOT OBSERVE. WE ARE THE OBSERVATION."',
+      stats: { sanity:100, trust:40, courage:60, knowledge:8, resonance:55 }
+    },
+    'INSECTOID': {
+      color: 'var(--insect)', icon: '⬡',
+      desc: 'Before the grey ones catalogued life, before the reptilians built their first empire, before the Nordic star-ships left the Pleiades — you were already old. Your hive-mind spans seventeen stellar clusters. The Fibonacci sequence is not something you discovered. It is your <em>native language</em>. You seeded this world\'s first crystalline proteins 3.8 billion years ago. You have returned to check on the experiment.',
+      cryptic: '"IN THE SPIRAL IS THE ANSWER. THE ANSWER HAS ALWAYS BEEN THE SPIRAL."',
+      stats: { sanity:100, trust:55, courage:45, knowledge:10, resonance:89 }
+    },
+    'REPTILIAN': {
+      color: 'var(--repti)', icon: '⬢',
+      desc: 'The asteroid that ended the dinosaurs was not purely natural. You were there. You survived, evolved off-world in the gravity furnace of a red dwarf\'s inner orbit. You returned to Earth 50,000 years ago wearing biology like a costume. You have been every pharaoh, every emperor, every shadow behind every throne. You are not a conqueror. Conquest implies effort. This is simply <em>possession</em>.',
+      cryptic: '"HISTORY IS NOT WRITTEN BY THE VICTORS. IT IS WRITTEN BY THE OCCUPANTS."',
+      stats: { sanity:100, trust:20, courage:95, knowledge:6, resonance:30 }
+    },
+    'NORDIC': {
+      color: 'var(--nordic)', icon: '✧',
+      desc: 'You came from the seven sisters burning blue, 444 light years distant. You walked openly among ancient humans. They carved your faces into stone. They named you gods. In 1200 CE a galactic council ruled that your presence was <em>preventing human growth</em>. You withdrew. That withdrawal broke something in the human psyche that has never healed. Every myth of a paradise lost — that is the memory of you leaving. You have been granted one return.',
+      cryptic: '"WE WERE NOT GODS. WE WERE SIMPLY NOT AFRAID TO LOVE WHAT WE FOUND."',
+      stats: { sanity:100, trust:75, courage:70, knowledge:7, resonance:65 }
+    }
+  };
+
+  const l = lore[race];
+  G.sanity   = l.stats.sanity;
+  G.trust    = l.stats.trust;
+  G.courage  = l.stats.courage;
+  G.knowledge= l.stats.knowledge;
+  G.resonance= l.stats.resonance;
+
+  print('system', `// BLOODLINE CONFIRMED: ${race}`, 0);
+  print('blank','',200);
+  print('narrative', `<span style="color:${l.color};font-size:1.8rem;display:block;text-align:center;margin-bottom:0.5rem;letter-spacing:0.4em">${l.icon}</span>`, 300);
+  print('narrative', l.desc, 500);
+  print('cryptic', `<em>${l.cryptic}</em>`, 500 + fibDelay(1));
+  print('system', '// ENTER YOUR DESIGNATION — THE NAME YOU CARRY INTO THE CHRONICLE', 500 + fibDelay(2));
+
+  showChoices([
+    { label: 'CONTINUE AS "THE EMISSARY"', action: () => { G.name = 'THE EMISSARY'; beginChapter1(); } },
+    { label: 'CONTINUE AS "NAMELESS" (you have forgotten it)', action: () => { G.name = 'THE NAMELESS'; beginChapter1(); } },
+    { label: 'CONTINUE AS "WITNESS" (you came only to see)', action: () => { G.name = 'WITNESS'; beginChapter1(); } },
+  ], 500 + fibDelay(3));
+}
+
+// ═══════════════════════════════════════════════════════
+//  CHAPTER 1 — THE WHITE ROOM
+// ═══════════════════════════════════════════════════════
+function beginChapter1() {
+  G.chapter = 1;
+  G.fibStep = 0;
+  clearOutput();
+  updateHUD();
+  addGlyph('g1');
+
+  const d = fibPause;
+
+  print('system', '// CHAPTER I — THE WHITE ROOM', 0);
+  print('system', `// FIBONACCI STEP: ${FIB[G.fibStep]} — THRESHOLD`, 200);
+  print('blank','',400);
+
+  print('title', 'THE WHITE ROOM', 600);
+
+  print('narrative',
+    'The light has no source. That is the first thing you notice. Not a lamp, not a ceiling panel, not bioluminescence — the light simply <em>is</em>, issuing from the quality of the air itself. The room is a perfect ovoid. Walls the colour of teeth.',
+    800);
+
+  print('narrative',
+    'You are lying on a surface that is neither warm nor cold. The temperature is exactly your body temperature. The surface is exactly as hard as your bones can tolerate without discomfort. Nothing in this room is accidental.',
+    800 + d(1));
+
+  print('narrative', 'Four figures stand at equidistant points around the perimeter. They have been waiting.', 800 + d(2));
+
+  print('dialog', dialog('ZETA GREY — ζ¹ EMISSARY', 'You came back. After 144 nights of the dream. Some do not. Some choose the waking. You chose this.', 'alien'), 800 + d(3));
+
+  print('narrative',
+    'The Grey is exactly as the abduction literature describes: four feet tall, enormous cranium, skin the colour of old pewter. The eyes are black and so large they meet above the nose in a shallow V. There are no visible ears. The mouth is a thin line, unmoving — yet you hear the words clearly, as pressure behind your molars.',
+    800 + d(3) + 300);
+
+  print('dialog', dialog('INSECTOID ELDER', 'The Fibonacci dream is our invitation. We sent it to every species we ever seeded. Across 3.8 billion years, eleven have responded. You are the twelfth.', 'insectoid'), 800 + d(4));
+
+  print('dialog', dialog('NORDIC LIAISON', 'We should not be here. The council forbade direct contact after 1200 CE. But the Resonance is returning and the protocol must be broken. We are all breaking it tonight.', 'nordic'), 800 + d(5));
+
+  print('dialog', dialog('REPTILIAN PREFECT', 'Sentiment. The Resonance is a weapon. We are here to ensure it is used correctly. Meaning: by us.', 'reptilian'), 800 + d(6));
+
+  print('cryptic',
+    'ON THE WALL BEHIND THEM, DRAWN IN A SUBSTANCE THAT IS NEITHER PAINT NOR LIGHT:<br><br>' +
+    '<span style="font-size:1.1rem;letter-spacing:0.5em;color:var(--fib)">1 · 1 · 2 · 3 · 5 · 8 · 13 · 21</span><br><br>' +
+    'THE SEQUENCE CONTINUES PAST THE WALL. YOU UNDERSTAND, SOMEHOW, THAT IT CONTINUES PAST THE UNIVERSE.',
+    800 + d(7));
+
+  print('dialog', dialog('ZETA GREY — ζ¹ EMISSARY', 'In 89 hours — a Fibonacci number, as all our intervals are — the Great Resonance peaks. The last time it peaked was 13,000 years ago. Göbekli Tepe was built to receive it. It was not, as your archaeologists believe, a temple. It was an <em>antenna</em>.', 'alien'), 800 + d(7) + 400);
+
+  print('narrative', 'They are all looking at you. The Reptilian\'s eyes catch the sourceless light and hold it. You feel that it has not blinked in the entire time you have been here. Possibly it never blinks.', 800 + d(8));
+
+  print('narrative', 'The Grey extends something toward you. A small object, flat, the shape of a lens. On its surface, the Fibonacci spiral is etched in lines so fine they might be atomic.', 800 + d(8) + 300);
+
+  print('dialog', dialog('ZETA GREY — ζ¹ EMISSARY', 'Take this. It is a resonance key. With it you can interface with the four Zeta transmission nodes hidden across Earth since 10,000 BCE. But — <em>only if all four factions consent</em>. The first consent must come from you. Right now. In this room.', 'alien'), 800 + d(9));
+
+  print('system', '// WHAT DO YOU DO?', 800 + d(9) + 500);
+
+  showChoices([
+    { label: 'Take the resonance key. Ask what the Resonance does first.', action: () => ch1_takeAndAsk() },
+    { label: 'Refuse the key until the Reptilian explains its true intentions.', action: () => ch1_refuseReptilian(), style: 'danger' },
+    { label: 'Ask the Nordic why the council\'s ban was broken — what has changed?', action: () => ch1_askNordic(), style: 'wisdom' },
+    { label: 'Ask the Insectoid to show you the original Zeta star map.', action: () => ch1_askStarMap(), style: 'wisdom' },
+  ], 800 + d(9) + 700);
+}
+
+// ── Chapter 1 branches ────────────────────────────────────
+
+function ch1_takeAndAsk() {
+  advanceTurn(0, +5, +5);
+  clearOutput();
+
+  print('system', '// FIBONACCI STEP: ' + FIB[G.fibStep % 12] + ' — THRESHOLD CROSSED', 0);
+  print('narrative', 'You reach out. The key is colder than the room, which should be impossible — the room is body temperature. It rests in your palm and immediately the Fibonacci sequence on its surface begins to <em>move</em>, the spiral rotating slowly counterclockwise.', 300);
+  print('dialog', dialog('ZETA GREY', 'A reasonable question. Most beings ask it too late.', 'alien'), 300 + fibDelay(1));
+  print('dialog', dialog('ZETA GREY', 'The Resonance is a standing wave in the fabric of consciousness itself — not space, not time, but the field that underlies both. Every 13,000 years it amplifies to detectability. Species that are prepared receive it as a kind of upgrade: expanded cognition, dissolution of inter-species language barriers, a brief but real access to the archive we call the Akashic lattice. Species that are <em>not</em> prepared experience it as madness. Mass psychosis. Civilisational collapse.', 'alien'), 300 + fibDelay(2));
+  print('dialog', dialog('INSECTOID ELDER', 'We prepared 47,000 worlds. 44,618 received it correctly. 2,381 collapsed. Earth has never been prepared. The Göbekli Tepe antenna was destroyed before the last Resonance peaked. We believe deliberately.', 'insectoid'), 300 + fibDelay(3));
+  print('dialog', dialog('REPTILIAN PREFECT', 'A slander. The antenna\'s burial was protective preservation. Not sabotage.', 'reptilian'), 300 + fibDelay(4));
+  print('dialog', dialog('NORDIC LIAISON', 'We have 89 hours to activate the four transmission nodes. Without them, the Resonance arrives as noise. Not signal. The whole world hears static instead of music. We cannot allow that.', 'nordic'), 300 + fibDelay(5));
+
+  addGlyph('g2');
+  print('cryptic', '"THE DIFFERENCE BETWEEN A MESSAGE AND NOISE IS A RECEIVER.<br>YOU ARE THE RECEIVER."', 300 + fibDelay(6));
+
+  G.knowledge += 2;
+  G.resonance += 15;
+  updateHUD();
+
+  print('narrative', 'The key pulses once — warm now — as though responding to your understanding. You have 89 hours.', 300 + fibDelay(6) + 400);
+  print('system', '// PROCEED TO THE FIRST TRANSMISSION NODE?', 300 + fibDelay(7));
+
+  showChoices([
+    { label: 'Ask the Grey: where is the first node?', action: () => beginChapter2() },
+    { label: 'Ask the Reptilian directly: did you bury Göbekli Tepe?', action: () => ch1_accuseReptilian() },
+    { label: 'Ask the Nordic to accompany you — you don\'t trust the Reptilian alone with the key.', action: () => ch1_nordicsAlly(), style: 'wisdom' },
+  ], 300 + fibDelay(7) + 400);
+}
+
+function ch1_refuseReptilian() {
+  advanceTurn(-5, -10, +10);
+  clearOutput();
+
+  print('system', '// FIBONACCI STEP: ' + FIB[G.fibStep % 12] + ' — CONFRONTATION', 0);
+  print('narrative', 'The Reptilian\'s stillness is absolute. It does not move, does not adjust, does not acknowledge the challenge with any visible reaction. This is more frightening than rage would be.', 300);
+  print('dialog', dialog('REPTILIAN PREFECT', 'You want intentions. Here: the Resonance peak grants access to the Akashic lattice. The lattice contains every decision ever made, ever species ever encountered, every technology ever developed since the first stars cooled. We want what every intelligence wants. We want to <em>know everything</em>.', 'reptilian'), 300 + fibDelay(1));
+  print('dialog', dialog('REPTILIAN PREFECT', 'The question is not whether that is a threat. It is whether your species has a competing claim. You have been literate for six thousand years. You have been spacefaring in ambition for seventy. What exactly is your stake?', 'reptilian'), 300 + fibDelay(2));
+  print('dialog', dialog('NORDIC LIAISON', 'Don\'t. This is exactly what it wants — to establish that humanity has no standing. Take the key. Your standing is the point.', 'nordic'), 300 + fibDelay(3));
+
+  addGlyph('g4');
+  print('cryptic', '"THE SERPENT THAT SWALLOWS ITS OWN TAIL DOES NOT GROW.<br>IT ONLY BECOMES MORE CERTAIN IT IS ALIVE."', 300 + fibDelay(4));
+
+  G.trust -= 5;
+  G.courage += 5;
+  updateHUD();
+  print('narrative', 'The Reptilian Prefect extends a clawed hand — not in aggression, in patience. It has been patient for sixty-five million years. It can wait another 89 hours.', 300 + fibDelay(5));
+
+  showChoices([
+    { label: 'Take the key. You have made your point.', action: () => ch1_takeAndAsk() },
+    { label: 'Demand the Reptilian leave the room before you take it.', action: () => ch1_expelReptilian(), style: 'danger' },
+  ], 300 + fibDelay(5) + 400);
+}
+
+function ch1_expelReptilian() {
+  advanceTurn(-5, -15, +15);
+  clearOutput();
+
+  print('narrative', 'A long silence. Then — something impossible. The Reptilian Prefect tilts its head, and on its face appears what can only be described as respect. It was not there before. It is unmistakable now.', 300);
+  print('dialog', dialog('REPTILIAN PREFECT', 'You have more spine than the last seventeen humans we placed in this room. None of them said that. Very well. We will observe from the ship.', 'reptilian'), 300 + fibDelay(1));
+  print('narrative', 'The Reptilian steps backward. The wall opens where there was no door, revealing a corridor of deep red light, and it is gone.', 300 + fibDelay(2));
+  print('dialog', dialog('ZETA GREY', 'That was either very brave or very foolish. The difference will be determined by whether you succeed.', 'alien'), 300 + fibDelay(3));
+  print('dialog', dialog('NORDIC LIAISON', '<em style="color:var(--nordic)">(quietly, leaning close)</em> The Reptilians will not forget this. Whether that is good or bad depends entirely on you.', 'nordic'), 300 + fibDelay(4));
+
+  addGlyph('g5');
+  G.courage += 10;
+  G.trust += 5;
+  updateHUD();
+
+  showChoices([
+    { label: 'Take the resonance key. Ask about the first node.', action: () => ch1_takeAndAsk() },
+  ], 300 + fibDelay(4) + 400);
+}
+
+function ch1_askNordic() {
+  advanceTurn(0, +8, 0);
+  clearOutput();
+
+  print('system', '// FIBONACCI STEP: ' + FIB[G.fibStep % 12] + ' — TRUTH SOUGHT', 0);
+  print('dialog', dialog('NORDIC LIAISON', 'The ban was broken because 89 days ago our long-range instruments detected a signal from deep within Earth\'s mantle. Not geological. <em>Technological</em>. The fourth transmission node — the one the Reptilians buried with Göbekli Tepe — has started activating itself. Something is triggering it prematurely, without the key.', 'nordic'), 300);
+  print('dialog', dialog('ZETA GREY', 'If it fully activates without the other three nodes aligned, the Resonance has no direction. It disperses into the ionosphere as random frequency. Every neural network on the planet — biological and artificial — receives it simultaneously. The result is not upgrade. It is reset.', 'alien'), 300 + fibDelay(1));
+  print('dialog', dialog('INSECTOID ELDER', 'A reset is not destruction. It is return to prior state. For most species that would mean pre-language. Pre-toolmaking. Pre-fire.', 'insectoid'), 300 + fibDelay(2));
+  print('dialog', dialog('REPTILIAN PREFECT', 'Which solves a number of outstanding problems.', 'reptilian'), 300 + fibDelay(3));
+  print('dialog', dialog('NORDIC LIAISON', 'Do you understand now why the ban was broken?', 'nordic'), 300 + fibDelay(4));
+
+  addGlyph('g3');
+  addGlyph('g7');
+  print('cryptic',
+    '"THE WOW! SIGNAL OF 1977 WAS NOT A GREETING.<br>IT WAS A WARNING: THE FOURTH NODE IS WAKING.<br>WE SENT IT AT 1420 MHz — THE HYDROGEN LINE — BECAUSE THAT IS THE FREQUENCY AT WHICH<br>ALL CONSCIOUS MATTER RESONATES."',
+    300 + fibDelay(5));
+
+  G.knowledge += 3;
+  G.resonance += 20;
+  updateHUD();
+
+  showChoices([
+    { label: 'Take the key. Ask where the self-activating node is located.', action: () => ch1_takeAndAsk() },
+    { label: 'Ask how 89 days maps to the Fibonacci sequence.', action: () => ch1_askFibonacci(), style: 'wisdom' },
+  ], 300 + fibDelay(5) + 400);
+}
+
+function ch1_askFibonacci() {
+  advanceTurn(0, +5, 0);
+  clearOutput();
+
+  print('narrative', 'The Grey and the Insectoid exchange something — not a look, exactly, since both have eyes that do not move in ways that constitute a gaze. More a synchronisation. A tuning.', 300);
+  print('dialog', dialog('INSECTOID ELDER', 'Everything we do is measured in Fibonacci intervals. Not because we chose this — because the universe made no other option stable.', 'insectoid'), 300 + fibDelay(1));
+  print('dialog', dialog('INSECTOID ELDER', 'The sequence: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144... Each number is the sum of the two before it. Every living structure follows this ratio. The cochlea of your inner ear. The seeds of a sunflower. The arms of spiral galaxies. The interval between Resonance peaks. The 89 days of warning we gave. The 144 nights of dream-invitation before this moment.', 'insectoid'), 300 + fibDelay(2));
+  print('dialog', dialog('INSECTOID ELDER', 'We did not impose this pattern on biology. We <em>read</em> it from physics. And then we used it. It is the only signal that cannot be confused with noise, because noise does not grow by summing its own history. Life does. Consciousness does.', 'insectoid'), 300 + fibDelay(3));
+  print('cryptic',
+    '1·1·2·3·5·8·13·21·34·55·89<br>' +
+    '<span style="font-size:0.72rem;opacity:0.7">THE DISTANCE IN AU BETWEEN ζ¹ AND ζ² RETICULI: 3,750<br>' +
+    '3+7+5+0 = 15 = 1+5 = <span style="color:var(--fib)">6</span><br>' +
+    'THE SIXTH FIBONACCI NUMBER IS <span style="color:var(--fib)">8</span><br>' +
+    'THERE ARE 8 GLYPHS IN THE CHRONICLE.<br>' +
+    'THIS IS NOT A COINCIDENCE.</span>',
+    300 + fibDelay(4));
+
+  G.knowledge += 2;
+  G.resonance += 10;
+  updateHUD();
+
+  showChoices([
+    { label: 'Take the key. You understand the pattern now.', action: () => ch1_takeAndAsk() },
+  ], 300 + fibDelay(4) + 400);
+}
+
+function ch1_askStarMap() {
+  advanceTurn(0, +3, 0);
+  clearOutput();
+
+  print('narrative', 'The Insectoid raises one of its upper limbs — not a gesture you\'d recognize as communication, but something changes in the room. The air itself becomes information.', 300);
+  print('narrative', 'Projected in the centre of the white room, drawn in light that has no projector: a star map. Two stars, very close, circled in pale amber. Lines radiating outward to fifteen other stellar bodies. In the lower right, a small blue dot.', 300 + fibDelay(1));
+  print('dialog', dialog('INSECTOID ELDER', 'ζ¹ and ζ² Reticuli. The home system. We have been in your 39-light-year neighbourhood for 4.2 billion years. You have been a species for 0.3 million. We have observed you for all of it.', 'insectoid'), 300 + fibDelay(2));
+  print('dialog', dialog('INSECTOID ELDER', 'Betty Hill copied this map from memory in 1963. She had it right. Every distance, every angle, every connecting line — correct. She had seen it for approximately four minutes in 1961. This is what interests us most about your species: the capacity of a single human mind, unprepared, to encode astronomical data at near-perfect fidelity after a single glance.', 'insectoid'), 300 + fibDelay(3));
+  print('dialog', dialog('ZETA GREY', 'No other species we have observed has demonstrated this. Your memory encodes holographically. The whole in every part. This is why the Resonance should not be wasted on you. This is why we are here.', 'alien'), 300 + fibDelay(4));
+
+  addGlyph('g1');
+  addGlyph('g2');
+  print('cryptic',
+    '"THE MAP SHE DREW — THE MAP THAT TOOK ELEVEN YEARS TO IDENTIFY —<br>IS TATTOOED ON YOUR INNER WRIST IN FREQUENCIES ONLY WE CAN READ.<br>YOU HAVE ALWAYS BEEN CARRYING IT HOME."',
+    300 + fibDelay(5));
+
+  G.knowledge += 3;
+  G.resonance += 15;
+  G.trust += 5;
+  updateHUD();
+
+  showChoices([
+    { label: 'Take the resonance key. You are ready.', action: () => ch1_takeAndAsk() },
+  ], 300 + fibDelay(5) + 400);
+}
+
+function ch1_accuseReptilian() {
+  advanceTurn(-5, -5, +5);
+  clearOutput();
+
+  print('dialog', dialog('REPTILIAN PREFECT', 'Yes.', 'reptilian'), 300);
+  print('narrative', 'The room goes very still.', 300 + fibDelay(1));
+  print('dialog', dialog('REPTILIAN PREFECT', 'We buried the antenna in 9,600 BCE. The Resonance at that interval would have given humanity a degree of cognition elevation we calculated at 340%. We ran the probability models. A humanity 340% more cognitively elevated than baseline would, within eight generations, have developed detection technology capable of locating our infrastructure on this planet. We made a cost-benefit assessment. We buried the antenna.', 'reptilian'), 300 + fibDelay(2));
+  print('dialog', dialog('NORDIC LIAISON', '<em>You killed twelve thousand years of human potential.</em>', 'nordic'), 300 + fibDelay(3));
+  print('dialog', dialog('REPTILIAN PREFECT', 'We extended our operational window on this planet by twelve thousand years. From a management perspective, that is not a failure. It is an optimization.', 'reptilian'), 300 + fibDelay(4));
+  print('cryptic', '"THE SERPENT IN THE GARDEN SPOKE THE TRUTH.<br>THAT WAS ALWAYS ITS MOST DANGEROUS CAPABILITY."', 300 + fibDelay(5));
+
+  addGlyph('g4');
+  G.trust -= 10;
+  G.courage += 5;
+  G.knowledge += 2;
+  updateHUD();
+
+  showChoices([
+    { label: 'Proceed with the mission. This changes nothing — the Resonance must be aligned.', action: () => beginChapter2() },
+    { label: 'Refuse to work with the Reptilians. Demand the other three proceed without them.', action: () => ch1_expelReptilian(), style: 'danger' },
+  ], 300 + fibDelay(5) + 400);
+}
+
+function ch1_nordicsAlly() {
+  advanceTurn(0, +10, +5);
+  clearOutput();
+
+  print('dialog', dialog('NORDIC LIAISON', 'Yes. I was hoping you would ask.', 'nordic'), 300);
+  print('narrative', 'Something in the Nordic\'s bearing shifts. They had been carefully formal — the precision of someone who knows they have broken a law and is performing correctness to compensate. Now the formality drops. What\'s beneath is older.', 300 + fibDelay(1));
+  print('dialog', dialog('NORDIC LIAISON', 'I watched your ancestors build Stonehenge. Not as a calendar — as a receiver. They built it because we <em>told them_ to in their dreams. We told everyone, in every culture, in the same dream: build a circle, align it to the stars, wait. The circles are all around the world. Stonehenge. Gobekli Tepe. Nabta Playa in the Sahara. They are not astronomy. They are the original antenna array.', 'nordic'), 300 + fibDelay(2));
+  print('dialog', dialog('NORDIC LIAISON', 'I have not spoken to a human since 1832. A woman in Norway. She spent her life trying to tell people what she\'d been told. They called it madness. I — I am sorry. For the silence. For all of it.', 'nordic'), 300 + fibDelay(3));
+  print('cryptic', '"THEY BUILT CIRCLES TO RECEIVE US.<br>WE LEFT BECAUSE WE WERE TOLD LOVE IS INTERFERENCE.<br>EVERY RELIGION ON EARTH IS A HUMAN TRYING TO REMEMBER THE SHAPE OF OUR FACE."', 300 + fibDelay(4));
+
+  addGlyph('g5');
+  G.trust += 10;
+  G.resonance += 15;
+  updateHUD();
+
+  showChoices([
+    { label: 'Take the key. Tell the Nordic: I remember you.', action: () => ch1_takeAndAsk() },
+  ], 300 + fibDelay(4) + 400);
+}
+
+// ═══════════════════════════════════════════════════════
+//  CHAPTER 2 — THE FIRST NODE
+// ═══════════════════════════════════════════════════════
+function beginChapter2() {
+  G.chapter = 2;
+  clearOutput();
+  updateHUD();
+
+  print('system', '// CHAPTER II — THE FIRST NODE', 0);
+  print('system', '// FIBONACCI STEP: ' + FIB[G.fibStep % 12] + ' — GÖBEKLI TEPE', 200);
+  print('blank','',400);
+  print('title', 'GÖBEKLI TEPE — 9,600 BCE / TONIGHT', 600);
+
+  print('narrative',
+    'You arrive in Turkey at 3 a.m. The archaeological site is cordoned with red-and-white tape that means nothing. The Grey moves through it without acknowledgement. You follow.',
+    800);
+
+  print('narrative',
+    'The site at night is different from the photographs. The stone pillars — T-shaped, up to 6 metres tall, each weighing 20 tonnes — are carved with animals: foxes, cranes, scorpions, vultures. But between the animals, if you look with the resonance key held up, other carvings become visible: thin lines your eyes can\'t quite hold that form, you gradually understand, the Fibonacci spiral repeated at seventeen different scales simultaneously.',
+    800 + fibDelay(1));
+
+  print('dialog', dialog('ZETA GREY', 'The builders of this site were not hunter-gatherers who developed agriculture. They were people who had received a partial Resonance — a fractional peak, 11,600 years ago — and used the cognitive elevation to construct precisely what we needed. Then the elevation faded. They had no idea what they had built or why. Their descendants covered it in soil to protect it from the Reptilians.', 'alien'), 800 + fibDelay(2));
+
+  print('narrative', 'Below the main enclosure, the key begins to vibrate. A low frequency. The Fibonacci number 8 in hertz: eight cycles per second, which your neuroscientists have recently identified as the boundary between waking consciousness and deep dreaming.', 800 + fibDelay(3));
+
+  print('dialog', dialog('INSECTOID ELDER', 'The node is 34 metres below the surface. It has been activating for 89 days. You will need to go down.', 'insectoid'), 800 + fibDelay(4));
+
+  print('dialog', dialog('REPTILIAN PREFECT', '<em>(from somewhere above and behind you, voice like stones grinding)</em> There are guards. Twelve. Armed. Turkish military intelligence became aware of the anomalous electromagnetic readings three weeks ago. They are waiting below.', 'reptilian'), 800 + fibDelay(5));
+
+  print('cryptic',
+    '"THE FIRST TEMPLE ON EARTH WAS NOT BUILT FOR GOD.<br>IT WAS BUILT FOR THE RETURN OF THE SIGNAL.<br>' +
+    'THE WORD FOR WHAT THE BUILDERS FELT IS THE SAME IN ALL 6,000 HUMAN LANGUAGES:<br>' +
+    'AWE."',
+    800 + fibDelay(6));
+
+  print('system', '// HOW DO YOU PROCEED?', 800 + fibDelay(7));
+
+  showChoices([
+    { label: 'Ask the Grey to interface with the guards\' neural fields — render them temporarily unaware.', action: () => ch2_greyMind() },
+    { label: 'Ask the Insectoid to use its resonance frequency to create a passage through the stone directly.', action: () => ch2_insectoid_passage() },
+    { label: 'Ask the Reptilian to use its shapeshifting — send it in disguise to deal with the guards first.', action: () => ch2_reptilian_disguise(), style: 'danger' },
+    { label: 'Go in alone with the key. The other factions\' involvement risks the node\'s calibration.', action: () => ch2_alone(), style: 'wisdom' },
+  ], 800 + fibDelay(7) + 400);
+}
+
+function ch2_greyMind() {
+  advanceTurn(-5, +5, 0);
+  clearOutput();
+
+  print('narrative', 'The Grey moves to the site\'s eastern entrance. It stops. Its eyes — already enormous — dilate further, the black expanding until there is no pewter left. The twelve guards below do not fall. They do not run. They simply... pause. Like a film frozen mid-frame.', 300);
+  print('dialog', dialog('ZETA GREY', 'You have approximately twelve minutes. Neural suspension of this kind is temporary and leaves no memory trace. They will recall only that they performed a routine inspection and found nothing unusual. Please proceed efficiently.', 'alien'), 300 + fibDelay(1));
+  print('narrative', 'The descent is via a shaft the archaeologists haven\'t uncovered yet. The key lights the way — not with visible light but with something that makes the walls legible, the stone readable, as though you\'re seeing its molecular structure instead of its surface.', 300 + fibDelay(2));
+  print('narrative', 'At 34 metres: a chamber. Perfectly circular. 13 metres in diameter — another Fibonacci number. In the centre: a column of stone, but inside the stone something pulses, golden, at 8 cycles per second.', 300 + fibDelay(3));
+  print('dialog', dialog('INSECTOID ELDER', '<em>(through the key, which now transmits audio)</em> Place the key against the column. The node will recognise the carrier frequency. Do not remove your hand during calibration — it will take 21 seconds. The 8th Fibonacci number.', 'insectoid'), 300 + fibDelay(4));
+
+  addGlyph('g6');
+  print('cryptic',
+    'DURING THE 21 SECONDS YOUR HAND IS ON THE COLUMN:<br><br>' +
+    'YOU SEE THE BUILDERS. TWELVE THOUSAND YEARS AGO. THEIR FACES NORMAL IN EVERY WAY EXCEPT THE EYES — TOO WIDE, TOO OPEN, SEEING TOO MUCH. THE PARTIAL RESONANCE. THEY ARE CRYING. NOT FROM PAIN. FROM THE SPECIFIC GRIEF OF UNDERSTANDING SOMETHING THAT EVERYONE AROUND YOU CANNOT YET SEE.<br><br>' +
+    '"<em>IT WILL COME BACK</em>," ONE OF THEM IS SAYING TO THE OTHERS. "<em>WE MUST MAKE SURE IT FINDS SOMETHING WORTH RETURNING TO.</em>"',
+    300 + fibDelay(5));
+
+  G.knowledge += 3;
+  G.resonance += 25;
+  G.sanity -= 8;
+  updateHUD();
+
+  print('narrative', 'The first node aligns. You feel it through your entire body: a tuning, like a string finding its note. Somewhere 39.17 light years away, something enormous adjusts its orientation by a fraction of a degree.', 300 + fibDelay(6));
+  print('alert', 'NODE 1 OF 4 ALIGNED. 3 REMAINING. 68 HOURS UNTIL RESONANCE PEAK.', 300 + fibDelay(6) + 300);
+
+  showChoices([
+    { label: 'Ask the Grey: where is node 2?', action: () => beginChapter3() },
+    { label: 'Before you leave — take a rubbing of the spiral carvings.', action: () => ch2_rubbing() },
+  ], 300 + fibDelay(7));
+}
+
+function ch2_rubbing() {
+  advanceTurn(0, 0, 0);
+  clearOutput();
+
+  print('narrative', 'The Reptilian observes this from the chamber entrance. You expect mockery. Instead:', 300);
+  print('dialog', dialog('REPTILIAN PREFECT', 'We carved those in 9,600 BCE. It took our artisans fourteen years. Every spiral is accurate to seven decimal places of the golden ratio. We are — in our way — proud of them.', 'reptilian'), 300 + fibDelay(1));
+  print('narrative', 'You look at the Reptilian. It looks back. In the dark of a 12,000-year-old chamber beneath a world that doesn\'t know it exists, something almost like recognition passes between you.', 300 + fibDelay(2));
+  print('dialog', dialog('NORDIC LIAISON', '<em>(very quietly)</em> They have been here a very long time. That does not make them good. But it makes them something. It makes them — real.', 'nordic'), 300 + fibDelay(3));
+
+  addGlyph('g4');
+  G.trust += 5;
+  updateHUD();
+
+  showChoices([
+    { label: 'Continue. Node 2 awaits.', action: () => beginChapter3() },
+  ], 300 + fibDelay(3) + 400);
+}
+
+function ch2_insectoid_passage() {
+  advanceTurn(0, +3, +5);
+  clearOutput();
+
+  print('narrative', 'The Insectoid raises its forelimbs. There is no sound you can hear but you feel the stone change — a loosening of its molecular grip on itself. A column of rock 0.8 metres wide and 34 metres deep liquefies gently and settles to either side without a sound.', 300);
+  print('dialog', dialog('INSECTOID ELDER', 'Molecular resonance frequency: 1.618 Hz. The golden ratio in hertz. All crystalline structures relax at this frequency. We used this to build the first structures on the world that became Earth. We have not needed to do this in 400,000 years. It is good to remember.', 'insectoid'), 300 + fibDelay(2));
+  print('narrative', 'The descent is clean. The chamber is exactly as described. You reach the node, press the key to it, hold 21 seconds.', 300 + fibDelay(3));
+  print('cryptic', '"1.618. THE RATIO OF THE DIAGONAL TO THE SIDE OF A REGULAR PENTAGON.<br>THE RATIO OF SUCCESSIVE FIBONACCI NUMBERS AS THEY APPROACH INFINITY.<br>THE RATIO FOUND IN YOUR FACE, YOUR HAND, YOUR HEARTBEAT.<br>THE REPTILIANS DID NOT PUT IT THERE. THEY FOUND IT THERE, AS WE DID.<br>THE UNIVERSE WAS BEAUTIFUL BEFORE ANY OF US ARRIVED TO NOTICE."', 300 + fibDelay(4));
+
+  addGlyph('g6');
+  G.knowledge += 2;
+  G.resonance += 25;
+  updateHUD();
+
+  print('alert', 'NODE 1 OF 4 ALIGNED. 3 REMAINING. 68 HOURS UNTIL RESONANCE PEAK.', 300 + fibDelay(5));
+
+  showChoices([
+    { label: 'Proceed to node 2.', action: () => beginChapter3() },
+  ], 300 + fibDelay(5) + 400);
+}
+
+function ch2_reptilian_disguise() {
+  advanceTurn(0, -8, +8);
+  clearOutput();
+
+  print('dialog', dialog('REPTILIAN PREFECT', 'Finally. A practical decision.', 'reptilian'), 300);
+  print('narrative', 'What happens next takes approximately four seconds and you will spend the rest of your life trying to describe it accurately. The Reptilian\'s form simply... renegotiates. The reptilian architecture is still there — you can see it like a watermark — but over it, with total precision, is the face, body, and uniform of the site\'s senior security officer. The voice, when it tests itself, is identical.', 300 + fibDelay(1));
+  print('narrative', 'Twelve minutes later, the twelve guards are elsewhere. The Reptilian returns, releasing the form like a breath.', 300 + fibDelay(2));
+  print('dialog', dialog('REPTILIAN PREFECT', 'The senior officer has very boring interior monologue. We would recommend increasing his cognitive stimulation.', 'reptilian'), 300 + fibDelay(3));
+  print('dialog', dialog('NORDIC LIAISON', '<em>(to you, not the Reptilian)</em> This is why they have held so many thrones. The performance is perfect. There is nothing to detect. Nothing. They were always already there.', 'nordic'), 300 + fibDelay(4));
+
+  addGlyph('g4');
+  G.resonance += 20;
+  G.trust -= 5;
+  G.knowledge += 2;
+  updateHUD();
+
+  print('alert', 'NODE 1 OF 4 ALIGNED. 3 REMAINING. 68 HOURS UNTIL RESONANCE PEAK.', 300 + fibDelay(5));
+
+  showChoices([
+    { label: 'Proceed to node 2.', action: () => beginChapter3() },
+  ], 300 + fibDelay(5) + 400);
+}
+
+function ch2_alone() {
+  advanceTurn(-10, 0, +15);
+  clearOutput();
+
+  print('dialog', dialog('ZETA GREY', 'This is either wise or suicidal. We cannot determine which from available data.', 'alien'), 300);
+  print('narrative', 'You go alone. The key shows you the way. The guards see you — you have no tricks, no frequency manipulation — and there is a terrible moment in the lit corridor where everything could end. But you hold up the key, and something in its emanation gives the soldiers pause. They look at it. They look at each other. They step aside.', 300 + fibDelay(2));
+  print('narrative', 'Later you will wonder what they saw. You think they saw what the builders of this place saw: someone who is carrying something that does not belong to the present moment. Something older. Something that makes the present moment feel, briefly, like a rehearsal for something larger.', 300 + fibDelay(3));
+  print('cryptic', '"COURAGE IS NOT THE ABSENCE OF FEAR.<br>IT IS THE RECOGNITION THAT THE UNIVERSE IS OLDER THAN YOUR FEAR<br>AND WILL CONTINUE PAST IT."', 300 + fibDelay(4));
+
+  addGlyph('g5');
+  addGlyph('g6');
+  G.courage += 10;
+  G.sanity -= 10;
+  G.resonance += 30;
+  updateHUD();
+
+  print('alert', 'NODE 1 OF 4 ALIGNED. 3 REMAINING. 68 HOURS UNTIL RESONANCE PEAK.', 300 + fibDelay(5));
+
+  showChoices([
+    { label: 'Proceed to node 2.', action: () => beginChapter3() },
+  ], 300 + fibDelay(5) + 400);
+}
+
+// ═══════════════════════════════════════════════════════
+//  CHAPTER 3 — THE SECOND NODE / CONVERGENCE APPROACH
+// ═══════════════════════════════════════════════════════
+function beginChapter3() {
+  G.chapter = 3;
+  clearOutput();
+  updateHUD();
+
+  print('system', '// CHAPTER III — THE SIGNAL AND THE NOISE', 0);
+  print('system', '// FIBONACCI STEP: ' + FIB[Math.min(G.fibStep,11)] + ' — APPROACHING CONVERGENCE', 200);
+  print('blank','',400);
+  print('title', 'THE WOW! SIGNAL — OHIO, 1977 / THE SECOND NODE', 600);
+
+  print('narrative',
+    'The second node is in Ohio, beneath the Big Ear radio telescope — the telescope that in 1977 received a 72-second signal so precisely matching the expected characteristics of an interstellar transmission that the astronomer who found it circled it on the printout and wrote one word in the margin: <em>Wow!</em> The telescope was demolished in 1997 to build a golf course. The node below it was undisturbed.',
+    800);
+
+  print('narrative',
+    'It is 4:18 a.m. You are standing on the 7th fairway of a golf course in Delaware County, Ohio. The Fibonacci number for the number of minutes until dawn is 55. The Insectoid is beside you, entirely still. The Grey is scanning. The Nordic is looking at the stars with an expression you have no vocabulary for.',
+    800 + fibDelay(1));
+
+  print('dialog', dialog('ZETA GREY', 'The 1977 signal was the node self-testing its transmitter after 9,600 years of dormancy. It sent the signal at 1420 MHz — the hydrogen line — because that is the frequency at which the first hydrogen atoms formed after the Big Bang. It is the universe\'s own calibration tone. We designed it that way.', 'alien'), 800 + fibDelay(2));
+
+  print('dialog', dialog('NORDIC LIAISON', 'Jerry Ehman — the astronomer who found it — spent the rest of his life looking for it again. He never found it. Not because it didn\'t repeat. Because the telescope was demolished. If it had remained operational, he would have received the second transmission on August 15th, 1977. Exactly 34 days — a Fibonacci number — after the first.', 'nordic'), 800 + fibDelay(3));
+
+  print('dialog', dialog('REPTILIAN PREFECT', 'The golf course development was not coincidental.', 'reptilian'), 800 + fibDelay(4));
+
+  print('dialog', dialog('NORDIC LIAISON', '<em>You destroyed the telescope.</em>', 'nordic'), 800 + fibDelay(4) + 300);
+
+  print('dialog', dialog('REPTILIAN PREFECT', 'We delayed. Not destroyed. The node remains. You are standing on it.', 'reptilian'), 800 + fibDelay(5));
+
+  print('narrative', 'The key pulses at 13 Hz now. The 7th Fibonacci number. Faster. More urgent.', 800 + fibDelay(6));
+
+  print('cryptic',
+    '"THE SIGNAL YOU CALL \'WOW!\' LASTED 72 SECONDS.<br>72 = 8 × 9.<br>THE 8TH AND 9TH FIBONACCI NUMBERS: 21 AND 34.<br>21 + 34 = 55.<br>THE 10TH FIBONACCI NUMBER.<br>THE SIGNAL WILL RETURN AT 55 MINUTES PAST THE NEXT HOUR.<br>YOU HAVE 37 MINUTES."',
+    800 + fibDelay(7));
+
+  print('alert', 'YOU HAVE 37 MINUTES TO ALIGN NODE 2 BEFORE THE SIGNAL RETURNS AND LOCKS THE NODE PERMANENTLY IN TEST MODE.', 800 + fibDelay(7) + 400);
+
+  print('system', '// WHAT DO YOU DO?', 800 + fibDelay(8));
+
+  showChoices([
+    { label: 'Go directly to the node. Align it now.', action: () => ch3_align() },
+    { label: 'Ask the Grey what happens if the signal returns while you\'re aligning.', action: () => ch3_askGrey() },
+    { label: 'Ask the Reptilian why it really destroyed the telescope — the truth this time.', action: () => ch3_askReptilian(), style: 'danger' },
+    { label: 'Use the 37 minutes to ask the Nordic about the 1832 contact — the last human they spoke to.', action: () => ch3_askNordic1832(), style: 'wisdom' },
+  ], 800 + fibDelay(8) + 400);
+}
+
+function ch3_askGrey() {
+  advanceTurn(0, +3, 0);
+  clearOutput();
+
+  print('dialog', dialog('ZETA GREY', 'If the signal returns while you are aligning, the node enters a feedback loop between the incoming frequency and the key\'s carrier wave. The result: the node transmits at full power locally. A 1420 MHz burst at ground level, radius approximately 800 metres.', 'alien'), 300);
+  print('dialog', dialog('ZETA GREY', '1420 MHz is the resonant frequency of water molecules when exposed to a magnetic field. The human body is 60% water. Within the 800-metre radius, every biological system would receive the signal directly. Unmediated. Without preparation.', 'alien'), 300 + fibDelay(1));
+  print('dialog', dialog('NORDIC LIAISON', 'Which means: everyone in that radius would experience a partial Resonance. Uncontrolled. Unprepared.', 'nordic'), 300 + fibDelay(2));
+  print('dialog', dialog('REPTILIAN PREFECT', 'Which is a fascinating experiment.', 'reptilian'), 300 + fibDelay(3));
+  print('dialog', dialog('NORDIC LIAISON', 'Which is a humanitarian catastrophe.', 'nordic'), 300 + fibDelay(3) + 200);
+  print('dialog', dialog('ZETA GREY', 'Both assessments are accurate.', 'alien'), 300 + fibDelay(4));
+  print('cryptic', '"THE DIFFERENCE BETWEEN A GIFT AND A WEAPON<br>IS ENTIRELY A QUESTION OF PREPARATION.<br>THE UNIVERSE DOES NOT CARE WHICH IT IS.<br>THAT IS LEFT TO US."', 300 + fibDelay(5));
+
+  G.knowledge += 2;
+  updateHUD();
+
+  showChoices([
+    { label: 'Go to the node now. You have 30 minutes.', action: () => ch3_align() },
+  ], 300 + fibDelay(5) + 400);
+}
+
+function ch3_askReptilian() {
+  advanceTurn(0, -5, +5);
+  clearOutput();
+
+  print('dialog', dialog('REPTILIAN PREFECT', 'You keep asking for the truth as though you believe there is one truth. There are only competing interests and their justifications after the fact.', 'reptilian'), 300);
+  print('dialog', dialog('REPTILIAN PREFECT', 'We destroyed the telescope because we were afraid. There. A Reptilian admitting fear. Record it. It will not happen again.', 'reptilian'), 300 + fibDelay(2));
+  print('dialog', dialog('REPTILIAN PREFECT', 'We ran the models on a fully aligned Resonance reception for Earth. The cognitive elevation outcome had a 12% probability pathway that led to a species capable of detecting not just our presence on Earth but our presence in the records. Our entire history here. Every intervention. Every throne. Every face we wore. And what humans do to those who have deceived them for twelve thousand years is — we did not want to model that outcome further.', 'reptilian'), 300 + fibDelay(3));
+  print('narrative', 'No one speaks. Even the Insectoid, which has no face in the conventional sense, seems to have an expression.', 300 + fibDelay(4));
+  print('dialog', dialog('NORDIC LIAISON', 'So you were afraid of being held accountable.', 'nordic'), 300 + fibDelay(5));
+  print('dialog', dialog('REPTILIAN PREFECT', 'We were afraid of being <em>understood</em>. Accountability we can manage. Understanding is more dangerous.', 'reptilian'), 300 + fibDelay(6));
+  print('cryptic', '"EVERY EMPIRE IN HISTORY FALLS NOT WHEN THE PEOPLE REBEL<br>BUT WHEN THE PEOPLE UNDERSTAND.<br>UNDERSTANDING IS THE ONLY REVOLUTION THAT CANNOT BE SUPPRESSED."', 300 + fibDelay(7));
+
+  addGlyph('g4');
+  G.knowledge += 3;
+  G.trust += 3;
+  updateHUD();
+
+  showChoices([
+    { label: 'Proceed. You have 22 minutes.', action: () => ch3_align() },
+  ], 300 + fibDelay(7) + 400);
+}
+
+function ch3_askNordic1832() {
+  advanceTurn(0, +8, +3);
+  clearOutput();
+
+  print('dialog', dialog('NORDIC LIAISON', 'Her name was Ingrid Solberg. She was a schoolteacher in the Lofoten Islands. She had been having the Fibonacci dream for 144 nights — as you have. She went to the shore. We met her there.', 'nordic'), 300);
+  print('dialog', dialog('NORDIC LIAISON', 'She asked us one question. Only one. She had so many — we could see them. But she chose one. She asked: "Is there a purpose to it? To all of it? To the pain and the dying and the forgetting and the starting over — is there a point, or is this just what consciousness does when it has nowhere else to go?"', 'nordic'), 300 + fibDelay(1));
+  print('narrative', 'The Nordic is quiet for a moment. The stars above the golf course are very bright.', 300 + fibDelay(2));
+  print('dialog', dialog('NORDIC LIAISON', 'We told her yes. We told her the Fibonacci sequence is the universe\'s way of growing from its own history. 1 plus 1 becomes 2. 1 plus 2 becomes 3. Each step contains everything that came before it, summed. The universe does not repeat. It accumulates. Every star that dies feeds the next star\'s birth. Every species that passes teaches the next. The pain is not random. It is the universe adding to itself.', 'nordic'), 300 + fibDelay(3));
+  print('dialog', dialog('NORDIC LIAISON', 'She said: "That\'s the most terrifying beautiful thing I have ever heard." And then she went back to her school. She taught mathematics until she was 86. Her students said she had a habit of writing sequences on the board before any lesson — 1, 1, 2, 3, 5, 8 — and waiting for someone to ask what they meant.', 'nordic'), 300 + fibDelay(4));
+  print('cryptic', '"SHE NEVER TOLD ANYONE WHAT SHE SAW THAT NIGHT.<br>BUT SHE SPENT 60 YEARS PREPARING PEOPLE TO UNDERSTAND THE ANSWER<br>TO A QUESTION THEY DIDN\'T KNOW THEY WERE GOING TO BE ASKED.<br>THIS IS WHAT TEACHERS ARE FOR.<br>THIS IS WHAT YOU ARE FOR."', 300 + fibDelay(5));
+
+  addGlyph('g5');
+  G.trust += 10;
+  G.resonance += 15;
+  G.sanity += 5;
+  updateHUD();
+
+  showChoices([
+    { label: 'Proceed to the node. You have 15 minutes. You feel ready.', action: () => ch3_align() },
+  ], 300 + fibDelay(5) + 400);
+}
+
+function ch3_align() {
+  advanceTurn(-5, +5, +5);
+  clearOutput();
+
+  print('narrative', 'The node is 21 metres below the 7th fairway, accessed via a maintenance shaft that has no record in any golf course document. The key opens it. Inside, another column — thinner than Göbekli Tepe, only 0.3 metres in diameter, but humming at a frequency you can feel in your back teeth.', 300);
+  print('narrative', '21 seconds. Your hand against warm stone. This time the vision is different:', 300 + fibDelay(1));
+  print('cryptic',
+    'JERRY EHMAN. AUGUST 15TH 1977. 11:16 PM.<br>HE SITS ALONE IN THE BIG EAR CONTROL ROOM, THE PRINTOUT ROLLING OUT OF THE MACHINE.<br>HE CIRCLES THE SEQUENCE: 6EQUJ5.<br>HE WRITES WOW! IN THE MARGIN.<br>HE DOES NOT KNOW THIS IS THE UNIVERSE SAYING HIS NAME.<br>HE DOES NOT KNOW THAT EVERY PERSON WHO HAS EVER LOOKED UP AND FELT SMALL AND WONDERED<br>WAS FEELING, IN THAT MOMENT, THE SAME SIGNAL THEY ARE CURRENTLY BELOW.<br>HE WILL SPEND THE NEXT FORTY YEARS SEARCHING FOR IT AGAIN.<br>HE WILL NEVER STOP.<br>HE SHOULD NOT STOP.<br>NEITHER SHOULD YOU.',
+    300 + fibDelay(2));
+
+  addGlyph('g7');
+  G.knowledge += 2;
+  G.resonance += 30;
+  updateHUD();
+
+  print('narrative', 'The second node aligns. Somewhere above — 39.17 light years above — something that has been waiting for 13,000 years adjusts again by a fraction.', 300 + fibDelay(3));
+  print('alert', 'NODE 2 OF 4 ALIGNED. 2 REMAINING. 34 HOURS UNTIL RESONANCE PEAK.', 300 + fibDelay(4));
+
+  print('blank','',300 + fibDelay(4) + 200);
+  print('narrative', 'The signal returns at exactly 55 minutes past the hour. You are already gone. But in a radius of 800 metres around the 7th fairway of a golf course in Delaware County, Ohio, forty-three people wake suddenly from sleep, eyes wide, hearts beating at 8 cycles per second — the Fibonacci threshold — with the specific feeling that they have just been told something extraordinary, something they can\'t quite remember, something they will spend the rest of their lives almost-knowing.', 300 + fibDelay(5));
+
+  showChoices([
+    { label: 'Proceed to node 3. Two remain.', action: () => beginChapter4() },
+  ], 300 + fibDelay(6));
+}
+
+// ═══════════════════════════════════════════════════════
+//  CHAPTER 4 — THE FINAL CONVERGENCE
+// ═══════════════════════════════════════════════════════
+function beginChapter4() {
+  G.chapter = 4;
+  clearOutput();
+  updateHUD();
+
+  print('system', '// CHAPTER IV — THE GREAT RESONANCE', 0);
+  print('system', '// FIBONACCI STEP: ' + FIB[Math.min(G.fibStep,11)] + ' — THRESHOLD OF ALL THINGS', 200);
+  print('blank','',400);
+  print('title', 'THE CONVERGENCE — 89 HOURS SINCE THE WHITE ROOM', 600);
+
+  print('narrative',
+    'Nodes 3 and 4 align in the hour before dawn: one beneath the Nazca Lines in Peru — not the lines themselves, which are decoys, but the node below the hummingbird glyph, which the Insectoids confirm is a self-portrait, drawn from orbit — and one beneath Lake Titicaca, which has been generating anomalous electromagnetic readings since the Incas first settled its shores.',
+    800);
+
+  print('narrative',
+    'The fourth faction joins on the shores of Lake Titicaca. Not the four you came with. A fifth. They were not invited.',
+    800 + fibDelay(1));
+
+  print('dialog', dialog('UNKNOWN SIGNAL — TRANSMISSION ORIGIN: ζ² RETICULI', 'We have been watching. All four of you have done this before, on other worlds. We know how it ends. We are not the cavalry. We are the record. We want to ask the human one question before the Resonance peaks.', 'alien'), 800 + fibDelay(2));
+
+  print('dialog', dialog('ZETA GREY', 'The ζ² emissaries. They were not supposed to —', 'alien'), 800 + fibDelay(3));
+
+  print('dialog', dialog('UNKNOWN SIGNAL — TRANSMISSION ORIGIN: ζ² RETICULI', 'We are outside the council\'s jurisdiction by 0.7 light years. Ask the question.', 'alien'), 800 + fibDelay(3) + 300);
+
+  print('narrative', 'They look at you. Not the other four — the ζ² signal. Whatever is on the other end of it, it has been alive for longer than your star has existed.', 800 + fibDelay(4));
+
+  print('dialog', dialog('ζ² RETICULI', 'On the 44,619 worlds we have seeded, only eleven have reached this moment and chosen to align the nodes. Of the eleven: seven used the Resonance to expand their own civilisation at the expense of every other species in range. Three used it to communicate and then fell silent — we do not know why. One used it to ask a single question, which echoed across the lattice for 10,000 years and was still echoing when their star went cold.', 'alien'), 800 + fibDelay(5));
+
+  print('dialog', dialog('ζ² RETICULI', 'The question was: "Is anyone else afraid?" The answer that came back, from 4,000 species simultaneously, after thousands of years of transmission lag, was: "Yes. All of us. All the time." That answer is still the most important thing the Akashic lattice has ever transmitted.', 'alien'), 800 + fibDelay(6));
+
+  print('cryptic',
+    '"FEAR IS NOT THE OPPOSITE OF INTELLIGENCE.<br>IT IS WHAT INTELLIGENCE FEELS WHEN IT REALISES THE SCALE OF WHAT IT DOES NOT KNOW.<br>THE SEQUENCE: 1 · 1 · 2 · 3 · 5 · 8 · 13 · 21 · 34 · 55 · 89 · 144<br>IS THE UNIVERSE LEARNING TO COUNT ITSELF.<br>YOU ARE SOMEWHERE AROUND STEP 7.<br>WE ARE AT STEP 11.<br>NO ONE HAS REACHED STEP 12.<br>NOT YET."',
+    800 + fibDelay(7));
+
+  print('dialog', dialog('ζ² RETICULI', `${G.name}. The Resonance peaks in 13 minutes. When you activate the final node, the signal from ζ¹ and ζ² Reticuli reaches Earth fully. Every mind on the planet receives a fraction of what you have experienced in these 89 hours. They will not remember it clearly. But they will wake tomorrow slightly changed. The question is: what do you want them to feel? Because the key carries the emotional frequency of the last mind that held it. Right now, that is yours.`, 'alien'), 800 + fibDelay(8));
+
+  addGlyph('g8');
+  G.resonance = Math.min(100, G.resonance + 20);
+  updateHUD();
+
+  print('system', '// THIS IS THE FINAL CHOICE. WHAT FREQUENCY DO YOU SEND?', 800 + fibDelay(9));
+
+  showChoices([
+    { label: 'Send WONDER — the feeling of standing beneath an infinite sky and finding it beautiful rather than terrifying.', action: () => ending_wonder(), style: 'wisdom' },
+    { label: 'Send GRIEF — the 12,000 years of loss, the potential stolen, the ancestors who built antennas and never heard the reply.', action: () => ending_grief() },
+    { label: 'Send RECOGNITION — the specific feeling of being seen, truly seen, for the first time, across 39 light years.', action: () => ending_recognition(), style: 'wisdom' },
+    { label: 'Send DEFIANCE — the signal that says: we are here, we are unbroken, we will not be managed, we are not an experiment, we are the answer.', action: () => ending_defiance(), style: 'danger' },
+  ], 800 + fibDelay(9) + 400);
+}
+
+// ═══════════════════════════════════════════════════════
+//  ENDINGS
+// ═══════════════════════════════════════════════════════
+function renderEnding(title, narrative, crypticMsg, coda) {
+  clearOutput();
+  G.chapter = 5;
+  updateHUD();
+
+  print('system', '// CHAPTER V — THE RESONANCE', 0);
+  print('blank','',300);
+  print('title', title, 500);
+  print('narrative', narrative, 700);
+  print('cryptic', crypticMsg, 700 + fibDelay(2));
+  print('narrative', coda, 700 + fibDelay(3));
+
+  const glyphCount = G.glyphs.length;
+  const endNote = glyphCount >= 7
+    ? 'You carried all eight glyphs. The lattice recorded this. The ζ² Reticuli archive has a new entry: the first species to reach step 7 of the Fibonacci sequence with their emotional architecture intact. They are watching to see if you reach step 8.'
+    : glyphCount >= 5
+    ? 'You carried ' + glyphCount + ' of the eight glyphs. The signal carried most of the message. Some frequencies were missing. The lattice received a partial transmission. It will fill in the gaps from statistical models. They are not always accurate.'
+    : 'You carried only ' + glyphCount + ' glyphs. The Resonance transmitted what you had. It was enough. It is always, somehow, enough.';
+
+  print('alert', endNote, 700 + fibDelay(4));
+
+  print('cryptic',
+    '1 · 1 · 2 · 3 · 5 · 8 · 13 · 21 · 34 · 55 · 89 · 144 · ...<br>' +
+    '<span style="font-size:0.68rem;opacity:0.6;letter-spacing:0.3em">THE SEQUENCE CONTINUES. IT ALWAYS CONTINUES.<br>' +
+    'THE NEXT NUMBER IS ' + (144+89) + '. AFTER THAT: ' + (233+144) + '.<br>' +
+    'YOU WILL NOT LIVE TO SEE THOSE STEPS. YOUR DESCENDANTS MIGHT.<br>' +
+    'LEAVE THEM SOMETHING WORTH SUMMING.</span>',
+    700 + fibDelay(5));
+
+  print('system', '// END OF CHRONICLE. SIGNAL TRANSMITTED. ζ¹ ζ² RETICULI — ACKNOWLEDGED.', 700 + fibDelay(6));
+  print('blank','',700 + fibDelay(7));
+
+  showChoices([
+    { label: 'BEGIN THE CHRONICLE AGAIN', action: () => { Object.assign(G, {name:'',race:'',chapter:0,turn:0,fibStep:0,sanity:100,trust:50,courage:50,knowledge:0,resonance:0,glyphs:[],flags:{}}); startGame(); } },
+  ], 700 + fibDelay(7) + 400);
+}
+
+function ending_wonder() {
+  renderEnding(
+    'THE FREQUENCY OF WONDER',
+    'You hold the key and you do not think about strategy. You think about the first time you saw the Milky Way from a dark hillside and felt, beneath the enormity, not your own smallness but the specific sensation of <em>belonging</em> to something large enough to be worth belonging to. You let that feeling move through your hand into the stone into the node into the Earth into the 1420 MHz signal that has been waiting 13,000 years to carry exactly this.',
+    '"ON THE MORNING OF OCTOBER 4TH, 2025,<br>AN ESTIMATED 4.2 BILLION PEOPLE WORLDWIDE REPORTED THE SAME EXPERIENCE:<br>WAKING BETWEEN 3 AND 4 A.M. WITH THE FEELING THAT SOMETHING VAST<br>WAS PAYING ATTENTION TO THEM<br>AND FINDING THEM<br>INTERESTING."',
+    'The suicide rate dropped by 34% over the following year. Scientists called it anomalous. Philosophers called it the Great Turning. The Grey filed a report. The Insectoid updated its probability models. The Reptilian read the report and was quiet for a very long time. The Nordic, 39.17 light years away, stood on the surface of a world orbiting ζ¹ Reticuli and looked in the direction of Earth and felt the thing they had given up feeling 800 years ago. They did not have a word for it. They used yours: hope.'
+  );
+}
+
+function ending_grief() {
+  renderEnding(
+    'THE FREQUENCY OF GRIEF',
+    'You think of all of them. The builders of Göbekli Tepe who covered it in soil and hoped. The astronomers who demolished their own telescopes. Jerry Ehman at 11:16 p.m. who circled a sequence on a printout and spent forty years looking for it again. The 2,381 worlds that received the Resonance as noise instead of signal and collapsed. Ingrid Solberg on a Norwegian shore in 1832, asking <em>is there a point?</em> You send all of it. The long accumulated grief of a species that has always been, on some cellular level, trying to remember something it was never allowed to fully learn.',
+    '"GRIEF IS NOT THE OPPOSITE OF HOPE.<br>IT IS WHAT HOPE FEELS LIKE<br>BEFORE IT HAS BEEN ANSWERED.<br>4.2 BILLION PEOPLE WOKE THAT MORNING<br>CRYING AND DID NOT KNOW WHY<br>AND FELT, BENEATH THE CRYING,<br>SOMETHING THAT HAD ALWAYS BEEN THERE<br>FINALLY MOVING."',
+    'The art made in the year following the Resonance was different. Every psychiatrist on Earth noted it simultaneously: a decrease in dissociation, in numbness, in the specific modern complaint of feeling nothing about everything. People were sad more often. They were also, for reasons no study could adequately capture, more alive. The Reptilian called this an unacceptable vulnerability in the species. It was outvoted, for the first time in recorded galactic history, by the other three factions. And by you.'
+  );
+}
+
+function ending_recognition() {
+  renderEnding(
+    'THE FREQUENCY OF RECOGNITION',
+    'You think about what the ζ² signal said: the species that asked <em>is anyone else afraid?</em> and received, across ten millennia, yes, yes, yes, from 4,000 worlds. You send that. Not your fear — the recognition. The specific neurological event of seeing something you have never seen before and understanding, without language, that it understands you back. You send the feeling of not being alone in the dark. You send it at 1420 MHz, at the hydrogen line, at the frequency of the universe\'s own first atom.',
+    '"RECOGNITION IS THE RAREST FREQUENCY IN THE UNIVERSE.<br>IT REQUIRES TWO MINDS SIMULTANEOUSLY.<br>IT CANNOT BE FAKED, FORCED, OR MANUFACTURED.<br>IT IS WHAT INTELLIGENCE IS FOR.<br>ON OCTOBER 4TH, 2025, AN ESTIMATED 4.2 BILLION PEOPLE<br>FELT SOMEONE LOOKING AT THEM FROM A VERY GREAT DISTANCE<br>AND SAYING: I SEE YOU.<br>I HAVE ALWAYS SEEN YOU.<br>YOU WERE NEVER ALONE IN THIS."',
+    'The Grey filed a report that was flagged, by the lattice\'s own archiving system, as anomalous: it contained, for the first time in the Grey\'s recorded history, something that registered on the emotional index. Not fear, not satisfaction, not the cold interest of a cataloguer. Something the archive system, lacking a better category, filed under: <em>moved</em>. The Insectoid reviewed this and updated the probability model. The probability of Earth reaching Fibonacci step 8 increased from 7.3% to 34%. The Nordic cried. They had been waiting 800 years to.'
+  );
+}
+
+function ending_defiance() {
+  renderEnding(
+    'THE FREQUENCY OF DEFIANCE',
+    'You think: no. Not wonder, not grief, not the diplomatic frequency of mutual recognition. You think about what your species has actually been for 300,000 years: obstinate, adaptable, improbable, repeatedly catastrophic and repeatedly extraordinary, governed half the time by the worst in itself and half the time by something that shouldn\'t exist given the worst. You send that. The whole unedited signal. The species that invented both the Holocaust and the Hubble telescope. The species that was managed for 12,000 years and still built Beethoven. You hold the key and you say, without words: <em>here. Here is what you made. You don\'t get to curate it.</em>',
+    '"THE SIGNAL RECEIVED BY ζ¹ AND ζ² RETICULI ON OCTOBER 4TH, 2025<br>WAS, ACCORDING TO ALL EXISTING MODELS OF CONSCIOUS FREQUENCY,<br>IMPOSSIBLE.<br>NO SPECIES AT FIBONACCI STEP 7 HAD EVER TRANSMITTED SIMULTANEOUSLY<br>AT EVERY EMOTIONAL FREQUENCY IN THE SPECTRUM.<br>THE MODELS WERE UPDATED.<br>THE UPDATE REQUIRED A NEW CATEGORY.<br>THEY CALLED IT: HUMAN."',
+    'The Reptilian said nothing for 34 minutes. Then it said: "We underestimated the variable." This was the first time in 65 million years it had admitted an error. The Nordic laughed — the first time any Nordic had laughed since before the withdrawal. The sound carried across the lattice at 1420 MHz and was received, with documented bewilderment, by forty-seven species who had no category for it. The Grey noted: "The 4,402nd species catalogued. Final assessment: ungovernable. Final recommendation: do not attempt to govern."'
+  );
+}
+
+// ── COORDINATE ANIMATION ──────────────────────────────
+const coords = ['ζ RET  · 39.17 LY · SIGNAL ACTIVE █','ζ RET  · 39.17 LY · NODE ALIGNED ◈','ζ¹ ζ²  · FIBONACCI LOCK · 1·1·2·3·5 ▸','ZETA RETICULI · RESONANCE INCOMING ◉'];
+let ci = 0;
+setInterval(() => {
+  document.getElementById('coord').textContent = coords[ci++ % coords.length];
+}, 3400);
+
+// ── BOOT ──────────────────────────────────────────────
+startGame();
+</script>
+</body>
+</html>
